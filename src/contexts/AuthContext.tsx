@@ -37,65 +37,47 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const login = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
     try {
-      // TODO: Replace with actual API call to your ExpressJS backend
-      // const response = await fetch(`${API_BASE_URL}/auth/login`, {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify({ email, password }),
-      // });
-      // const data = await response.json();
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
       
-      // Mock login for demo - remove this when connecting to real backend
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const data = await response.json();
       
-      if (email && password.length >= 6) {
-        const mockUser: User = {
-          _id: '1',
-          email,
-          username: email.split('@')[0],
-        };
-        
-        localStorage.setItem('auth_token', 'mock_token_' + Date.now());
-        localStorage.setItem('user', JSON.stringify(mockUser));
-        setUser(mockUser);
-        return { success: true };
+      if (!response.ok) {
+        return { success: false, error: data.message || 'Login gagal' };
       }
       
-      return { success: false, error: 'Invalid credentials' };
+      localStorage.setItem('auth_token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
+      setUser(data.user);
+      return { success: true };
     } catch (error) {
-      return { success: false, error: 'Connection failed. Please try again.' };
+      return { success: false, error: 'Koneksi gagal. Pastikan backend berjalan.' };
     }
   };
 
   const register = async (email: string, password: string, username: string): Promise<{ success: boolean; error?: string }> => {
     try {
-      // TODO: Replace with actual API call to your ExpressJS backend
-      // const response = await fetch(`${API_BASE_URL}/auth/register`, {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify({ email, password, username }),
-      // });
-      // const data = await response.json();
+      const response = await fetch(`${API_BASE_URL}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, username }),
+      });
       
-      // Mock register for demo - remove this when connecting to real backend
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const data = await response.json();
       
-      if (email && password.length >= 6 && username) {
-        const mockUser: User = {
-          _id: Date.now().toString(),
-          email,
-          username,
-        };
-        
-        localStorage.setItem('auth_token', 'mock_token_' + Date.now());
-        localStorage.setItem('user', JSON.stringify(mockUser));
-        setUser(mockUser);
-        return { success: true };
+      if (!response.ok) {
+        return { success: false, error: data.message || 'Registrasi gagal' };
       }
       
-      return { success: false, error: 'Please fill all fields correctly' };
+      localStorage.setItem('auth_token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
+      setUser(data.user);
+      return { success: true };
     } catch (error) {
-      return { success: false, error: 'Connection failed. Please try again.' };
+      return { success: false, error: 'Koneksi gagal. Pastikan backend berjalan.' };
     }
   };
 
