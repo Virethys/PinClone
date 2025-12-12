@@ -83,8 +83,10 @@ const updatePin = async (req, res) => {
       return res.status(404).json({ message: 'Pin not found' });
     }
 
-    // Check if user owns the pin
-    if (pin.userId.toString() !== req.user._id.toString()) {
+    // Check if user owns the pin or is admin
+    const isOwner = pin.userId.toString() === req.user._id.toString();
+    const isAdmin = req.user.role === 'admin';
+    if (!isOwner && !isAdmin) {
       return res.status(401).json({ message: 'Not authorized' });
     }
 
@@ -113,8 +115,10 @@ const deletePin = async (req, res) => {
       return res.status(404).json({ message: 'Pin not found' });
     }
 
-    // Check if user owns the pin
-    if (pin.userId.toString() !== req.user._id.toString()) {
+    // Check if user owns the pin or is admin
+    const isOwner = pin.userId.toString() === req.user._id.toString();
+    const isAdmin = req.user.role === 'admin';
+    if (!isOwner && !isAdmin) {
       return res.status(401).json({ message: 'Not authorized' });
     }
 
