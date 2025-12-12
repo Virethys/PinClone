@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Pin } from '@/types/MoodBoardZ';
 import { PinCard } from './PinCard';
+import { PinZoomModal } from './PinZoomModal';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface PinGridProps {
@@ -10,6 +12,16 @@ interface PinGridProps {
 }
 
 export const PinGrid = ({ pins, isLoading, onEditPin, onDeletePin }: PinGridProps) => {
+  const [selectedPin, setSelectedPin] = useState<Pin | null>(null);
+
+  const handleZoom = (pin: Pin) => {
+    setSelectedPin(pin);
+  };
+
+  const handleCloseZoom = () => {
+    setSelectedPin(null);
+  };
+
   if (isLoading) {
     return (
       <div className="masonry-grid">
@@ -40,16 +52,25 @@ export const PinGrid = ({ pins, isLoading, onEditPin, onDeletePin }: PinGridProp
   }
 
   return (
-    <div className="masonry-grid">
-      {pins.map((pin, index) => (
-        <PinCard
-          key={pin._id}
-          pin={pin}
-          index={index}
-          onEdit={onEditPin}
-          onDelete={onDeletePin}
-        />
-      ))}
-    </div>
+    <>
+      <div className="masonry-grid">
+        {pins.map((pin, index) => (
+          <PinCard
+            key={pin._id}
+            pin={pin}
+            index={index}
+            onEdit={onEditPin}
+            onDelete={onDeletePin}
+            onZoom={handleZoom}
+          />
+        ))}
+      </div>
+
+      <PinZoomModal
+        pin={selectedPin}
+        isOpen={!!selectedPin}
+        onClose={handleCloseZoom}
+      />
+    </>
   );
 };

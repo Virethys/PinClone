@@ -111,7 +111,7 @@ export const BoardCard = ({ board, onEdit, onDelete, onClick, index }: BoardCard
             </p>
           )}
           <p className="text-sm text-muted-foreground mt-2">
-            {board.pins.length} pins
+            {board.pins?.length ?? 0} pins
           </p>
         </div>
       </div>
