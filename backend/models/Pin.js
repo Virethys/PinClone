@@ -23,10 +23,10 @@ const pinSchema = new mongoose.Schema({
     type: String,
     trim: true
   }],
-  mood: {
+  moods: [{
     type: String,
-    enum: ['minimal', 'vibrant', 'dark', 'pastel', 'vintage', 'modern']
-  },
+    enum: ['minimal', 'vibrant', 'dark', 'pastel', 'vintage', 'modern', 'cozy', 'elegant', 'playful', 'rustic', 'bohemian', 'industrial', 'tropical', 'romantic', 'urban', 'nature']
+  }],
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',

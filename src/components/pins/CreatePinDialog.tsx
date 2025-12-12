@@ -48,7 +48,7 @@ export const CreatePinDialog = ({
   const [title, setTitle] = useState(editPin?.title || '');
   const [description, setDescription] = useState(editPin?.description || '');
   const [boardId, setBoardId] = useState(editPin?.boardId || '');
-  const [selectedMood, setSelectedMood] = useState<Mood | ''>(editPin?.mood as Mood || '');
+  const [selectedMoods, setSelectedMoods] = useState<Mood[]>(editPin?.moods as Mood[] || []);
   const [tagInput, setTagInput] = useState('');
   const [tags, setTags] = useState<string[]>(editPin?.tags || []);
   const [dragActive, setDragActive] = useState(false);
@@ -125,7 +125,7 @@ export const CreatePinDialog = ({
         imageUrl: finalImageUrl,
         boardId,
         tags,
-        mood: selectedMood || undefined,
+        moods: selectedMoods.length > 0 ? selectedMoods : undefined,
         userId: '1',
       });
 
@@ -135,7 +135,7 @@ export const CreatePinDialog = ({
       setTitle('');
       setDescription('');
       setBoardId('');
-      setSelectedMood('');
+      setSelectedMoods([]);
       setTags([]);
       onOpenChange(false);
     } catch (error) {
@@ -274,29 +274,38 @@ export const CreatePinDialog = ({
             )}
           </div>
 
-          {/* Mood */}
+          {/* Moods - Multi Select */}
           <div className="space-y-3">
-            <Label>Mood</Label>
+            <Label>Moods (pilih satu atau lebih)</Label>
             <div className="flex flex-wrap gap-2">
-              {MOODS.map((mood) => (
-                <button
-                  key={mood.value}
-                  type="button"
-                  onClick={() => setSelectedMood(selectedMood === mood.value ? '' : mood.value)}
-                  className={cn(
-                    "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border",
-                    selectedMood === mood.value
-                      ? "border-foreground bg-foreground text-background"
-                      : "border-border bg-secondary hover:bg-secondary/80"
-                  )}
-                >
-                  <span
-                    className="inline-block w-2 h-2 rounded-full mr-2"
-                    style={{ backgroundColor: mood.color }}
-                  />
-                  {mood.label}
-                </button>
-              ))}
+              {MOODS.map((mood) => {
+                const isSelected = selectedMoods.includes(mood.value);
+                return (
+                  <button
+                    key={mood.value}
+                    type="button"
+                    onClick={() => {
+                      if (isSelected) {
+                        setSelectedMoods(selectedMoods.filter(m => m !== mood.value));
+                      } else {
+                        setSelectedMoods([...selectedMoods, mood.value]);
+                      }
+                    }}
+                    className={cn(
+                      "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border",
+                      isSelected
+                        ? "border-foreground bg-foreground text-background"
+                        : "border-border bg-secondary hover:bg-secondary/80"
+                    )}
+                  >
+                    <span
+                      className="inline-block w-2 h-2 rounded-full mr-2"
+                      style={{ backgroundColor: mood.color }}
+                    />
+                    {mood.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 

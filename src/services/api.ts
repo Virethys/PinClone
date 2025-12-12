@@ -56,10 +56,12 @@ export const deleteBoard = async (id: string): Promise<void> => {
 
 // ==================== PINS ====================
 
-export const getPins = async (filters?: { boardId?: string; mood?: string }): Promise<Pin[]> => {
+export const getPins = async (filters?: { boardId?: string; moods?: string[] }): Promise<Pin[]> => {
   const params = new URLSearchParams();
   if (filters?.boardId) params.append('boardId', filters.boardId);
-  if (filters?.mood) params.append('mood', filters.mood);
+  if (filters?.moods && filters.moods.length > 0) {
+    params.append('moods', filters.moods.join(','));
+  }
   
   const res = await fetch(`${API_URL}/pins?${params}`, { headers: headers() });
   if (!res.ok) throw new Error('Gagal mengambil pins');

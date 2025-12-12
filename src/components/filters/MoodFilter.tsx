@@ -2,18 +2,26 @@ import { MOODS, Mood } from '@/types/MoodBoardZ';
 import { cn } from '@/lib/utils';
 
 interface MoodFilterProps {
-  selectedMood: Mood | null;
-  onMoodChange: (mood: Mood | null) => void;
+  selectedMoods: Mood[];
+  onMoodsChange: (moods: Mood[]) => void;
 }
 
-export const MoodFilter = ({ selectedMood, onMoodChange }: MoodFilterProps) => {
+export const MoodFilter = ({ selectedMoods, onMoodsChange }: MoodFilterProps) => {
+  const toggleMood = (mood: Mood) => {
+    if (selectedMoods.includes(mood)) {
+      onMoodsChange(selectedMoods.filter(m => m !== mood));
+    } else {
+      onMoodsChange([...selectedMoods, mood]);
+    }
+  };
+
   return (
     <div className="flex flex-wrap gap-2">
       <button
-        onClick={() => onMoodChange(null)}
+        onClick={() => onMoodsChange([])}
         className={cn(
           "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border",
-          !selectedMood
+          selectedMoods.length === 0
             ? "border-foreground bg-foreground text-background"
             : "border-border bg-card hover:bg-secondary"
         )}
@@ -23,10 +31,10 @@ export const MoodFilter = ({ selectedMood, onMoodChange }: MoodFilterProps) => {
       {MOODS.map((mood) => (
         <button
           key={mood.value}
-          onClick={() => onMoodChange(selectedMood === mood.value ? null : mood.value)}
+          onClick={() => toggleMood(mood.value)}
           className={cn(
             "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border flex items-center gap-2",
-            selectedMood === mood.value
+            selectedMoods.includes(mood.value)
               ? "border-foreground bg-foreground text-background"
               : "border-border bg-card hover:bg-secondary"
           )}
