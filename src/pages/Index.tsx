@@ -164,6 +164,7 @@ const Index = () => {
         editPin={editingPin}
         boards={boards}
         isLoading={isCreating}
+        onCreateBoard={() => setBoardDialogOpen(true)}
       />
 
       <CreateBoardDialog
