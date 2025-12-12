@@ -19,7 +19,6 @@ export const BoardGrid = ({
   onDeleteBoard,
   onBoardClick,
 }: BoardGridProps) => {
-  // Count pins per board
   const getPinCount = (boardId: string) => {
     return pins.filter(pin => {
       const pinBoardId = typeof pin.boardId === 'object' && pin.boardId !== null

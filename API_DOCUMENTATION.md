@@ -1,6 +1,6 @@
 # Pinspire API Documentation
 
-This document describes the REST API endpoints required for the Pinspire Pinterest clone backend.
+This document describes the REST API endpoints required for the MoodBoardZ backend.
 
 ## Base URL
 

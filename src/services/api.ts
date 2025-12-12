@@ -1,12 +1,9 @@
 import { Board, Pin, Category } from '@/types/MoodBoardZ';
 
-// API Base URL - ganti dengan URL backend Anda
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
-// Helper untuk mendapatkan token
 const getToken = () => localStorage.getItem('auth_token');
 
-// Helper untuk headers
 const headers = () => ({
   'Content-Type': 'application/json',
   ...(getToken() && { Authorization: `Bearer ${getToken()}` }),
@@ -102,7 +99,6 @@ export const deletePin = async (id: string): Promise<void> => {
   if (!res.ok) throw new Error('Gagal hapus pin');
 };
 
-// ==================== UPLOAD ====================
 
 export const uploadImage = async (file: File): Promise<string> => {
   const formData = new FormData();
@@ -118,7 +114,6 @@ export const uploadImage = async (file: File): Promise<string> => {
   return data.imageUrl;
 };
 
-// ==================== CATEGORIES (Static) ====================
 
 export const getCategories = async (): Promise<Category[]> => {
   return [
@@ -130,7 +125,6 @@ export const getCategories = async (): Promise<Category[]> => {
   ];
 };
 
-// ==================== AUTH ====================
 
 export const login = async (email: string, password: string) => {
   const res = await fetch(`${API_URL}/auth/login`, {
@@ -152,7 +146,6 @@ export const register = async (username: string, email: string, password: string
   return res.json();
 };
 
-// Export semua sebagai object untuk backward compatibility
 export const api = {
   getBoards,
   getBoard,
