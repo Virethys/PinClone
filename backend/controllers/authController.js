@@ -25,7 +25,8 @@ const registerUser = async (req, res) => {
     const user = await User.create({
       email,
       password,
-      username
+      username,
+      role: 'user'
     });
 
     if (user) {
@@ -35,7 +36,51 @@ const registerUser = async (req, res) => {
         user: {
           _id: user._id,
           email: user.email,
-          username: user.username
+          username: user.username,
+          role: user.role
+        }
+      });
+    }
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Register new admin
+// @route   POST /api/auth/register-admin
+// @access  Public (untuk development) atau Private + Admin Only
+const registerAdmin = async (req, res) => {
+  try {
+    const { email, password, username, adminSecret } = req.body;
+
+    // Validasi admin secret (opsional, untuk keamanan)
+    if (adminSecret !== process.env.ADMIN_SECRET) {
+      return res.status(403).json({ message: 'Invalid admin secret' });
+    }
+
+    // Check if user exists
+    const userExists = await User.findOne({ email });
+    if (userExists) {
+      return res.status(400).json({ message: 'User already exists' });
+    }
+
+    // Create admin user
+    const user = await User.create({
+      email,
+      password,
+      username,
+      role: 'admin'
+    });
+
+    if (user) {
+      res.status(201).json({
+        success: true,
+        token: generateToken(user._id),
+        user: {
+          _id: user._id,
+          email: user.email,
+          username: user.username,
+          role: user.role
         }
       });
     }
@@ -61,7 +106,8 @@ const loginUser = async (req, res) => {
         user: {
           _id: user._id,
           email: user.email,
-          username: user.username
+          username: user.username,
+          role: user.role
         }
       });
     } else {
@@ -86,6 +132,7 @@ const getMe = async (req, res) => {
 
 module.exports = {
   registerUser,
+  registerAdmin,
   loginUser,
   getMe
 };
