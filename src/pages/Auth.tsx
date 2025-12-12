@@ -65,9 +65,9 @@ const Auth = () => {
           {/* Logo */}
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-full gradient-warm flex items-center justify-center">
-              <span className="text-primary-foreground font-display font-bold text-xl">P</span>
+              <span className="text-primary-foreground font-display font-bold text-xl">MB</span>
             </div>
-            <span className="font-display text-2xl font-semibold">Pinspire</span>
+            <span className="font-display text-2xl font-semibold">MoodBoardZ</span>
           </div>
 
           {/* Header */}
