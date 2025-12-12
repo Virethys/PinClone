@@ -1,5 +1,6 @@
 import { MOODS, Mood } from '@/types/MoodBoardZ';
 import { cn } from '@/lib/utils';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 interface MoodFilterProps {
   selectedMoods: Mood[];
@@ -16,36 +17,39 @@ export const MoodFilter = ({ selectedMoods, onMoodsChange }: MoodFilterProps) =>
   };
 
   return (
-    <div className="flex flex-wrap gap-2">
-      <button
-        onClick={() => onMoodsChange([])}
-        className={cn(
-          "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border",
-          selectedMoods.length === 0
-            ? "border-foreground bg-foreground text-background"
-            : "border-border bg-card hover:bg-secondary"
-        )}
-      >
-        All Moods
-      </button>
-      {MOODS.map((mood) => (
+    <ScrollArea className="w-full whitespace-nowrap">
+      <div className="flex gap-2 pb-3">
         <button
-          key={mood.value}
-          onClick={() => toggleMood(mood.value)}
+          onClick={() => onMoodsChange([])}
           className={cn(
-            "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border flex items-center gap-2",
-            selectedMoods.includes(mood.value)
+            "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border shrink-0",
+            selectedMoods.length === 0
               ? "border-foreground bg-foreground text-background"
               : "border-border bg-card hover:bg-secondary"
           )}
         >
-          <span
-            className="w-3 h-3 rounded-full"
-            style={{ backgroundColor: mood.color }}
-          />
-          {mood.label}
+          All Moods
         </button>
-      ))}
-    </div>
+        {MOODS.map((mood) => (
+          <button
+            key={mood.value}
+            onClick={() => toggleMood(mood.value)}
+            className={cn(
+              "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border flex items-center gap-2 shrink-0",
+              selectedMoods.includes(mood.value)
+                ? "border-foreground bg-foreground text-background"
+                : "border-border bg-card hover:bg-secondary"
+            )}
+          >
+            <span
+              className="w-3 h-3 rounded-full"
+              style={{ backgroundColor: mood.color }}
+            />
+            {mood.label}
+          </button>
+        ))}
+      </div>
+      <ScrollBar orientation="horizontal" />
+    </ScrollArea>
   );
 };
