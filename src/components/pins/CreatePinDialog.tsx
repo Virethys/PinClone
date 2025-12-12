@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Upload, X, ImagePlus } from 'lucide-react';
+import { Upload, X, ImagePlus, Plus } from 'lucide-react';
 import { Pin, MOODS, Mood } from '@/types/MoodBoardZ';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -29,6 +29,7 @@ interface CreatePinDialogProps {
   boards: Board[];
   editPin?: Pin | null;
   isLoading?: boolean;
+  onCreateBoard?: () => void;
 }
 
 export const CreatePinDialog = ({
@@ -38,6 +39,7 @@ export const CreatePinDialog = ({
   boards,
   editPin,
   isLoading,
+  onCreateBoard,
 }: CreatePinDialogProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [imagePreview, setImagePreview] = useState<string>(editPin?.imageUrl || '');
@@ -214,18 +216,39 @@ export const CreatePinDialog = ({
           {/* Board Select */}
           <div className="space-y-2">
             <Label>Board</Label>
-            <Select value={boardId} onValueChange={setBoardId} required>
-              <SelectTrigger className="rounded-xl">
-                <SelectValue placeholder="Choose a board" />
-              </SelectTrigger>
-              <SelectContent>
-                {boards.map((board) => (
-                  <SelectItem key={board._id} value={board._id}>
-                    {board.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            {boards.length === 0 ? (
+              <div className="p-4 border border-dashed border-border rounded-xl text-center">
+                <p className="text-sm text-muted-foreground mb-3">
+                  Belum ada board. Buat board terlebih dahulu.
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    onOpenChange(false);
+                    onCreateBoard?.();
+                  }}
+                  className="rounded-xl"
+                >
+                  <Plus className="h-4 w-4 mr-2" />
+                  Buat Board Baru
+                </Button>
+              </div>
+            ) : (
+              <Select value={boardId} onValueChange={setBoardId} required>
+                <SelectTrigger className="rounded-xl">
+                  <SelectValue placeholder="Pilih board" />
+                </SelectTrigger>
+                <SelectContent className="bg-background border border-border">
+                  {boards.map((board) => (
+                    <SelectItem key={board._id} value={board._id}>
+                      {board.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
           </div>
 
           {/* Mood */}
