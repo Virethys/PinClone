@@ -18,7 +18,9 @@ const app = express();
 
 // Middleware
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:3000'],
+  origin: process.env.NODE_ENV === 'production' 
+    ? process.env.CORS_ORIGIN?.split(',') 
+    : true, // Allow all origins in development
   credentials: true
 }));
 app.use(express.json());
