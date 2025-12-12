@@ -1,9 +1,10 @@
-import { Board } from '@/types/MoodBoardZ';
+import { Board, Pin } from '@/types/MoodBoardZ';
 import { BoardCard } from './BoardCard';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface BoardGridProps {
   boards: Board[];
+  pins: Pin[];
   isLoading: boolean;
   onEditBoard: (board: Board) => void;
   onDeleteBoard: (id: string) => void;
@@ -12,11 +13,21 @@ interface BoardGridProps {
 
 export const BoardGrid = ({
   boards,
+  pins,
   isLoading,
   onEditBoard,
   onDeleteBoard,
   onBoardClick,
 }: BoardGridProps) => {
+  // Count pins per board
+  const getPinCount = (boardId: string) => {
+    return pins.filter(pin => {
+      const pinBoardId = typeof pin.boardId === 'object' && pin.boardId !== null
+        ? (pin.boardId as { _id?: string })._id
+        : pin.boardId;
+      return pinBoardId === boardId;
+    }).length;
+  };
   if (isLoading) {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -51,6 +62,7 @@ export const BoardGrid = ({
         <BoardCard
           key={board._id}
           board={board}
+          pinCount={getPinCount(board._id)}
           index={index}
           onEdit={onEditBoard}
           onDelete={onDeleteBoard}

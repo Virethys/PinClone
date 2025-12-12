@@ -12,13 +12,14 @@ import { cn } from '@/lib/utils';
 
 interface BoardCardProps {
   board: Board;
+  pinCount: number;
   onEdit: (board: Board) => void;
   onDelete: (id: string) => void;
   onClick: (board: Board) => void;
   index: number;
 }
 
-export const BoardCard = ({ board, onEdit, onDelete, onClick, index }: BoardCardProps) => {
+export const BoardCard = ({ board, pinCount, onEdit, onDelete, onClick, index }: BoardCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -111,7 +112,7 @@ export const BoardCard = ({ board, onEdit, onDelete, onClick, index }: BoardCard
             </p>
           )}
           <p className="text-sm text-muted-foreground mt-2">
-            {board.pins?.length ?? 0} pins
+            {pinCount} pins
           </p>
         </div>
       </div>
