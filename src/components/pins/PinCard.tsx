@@ -127,11 +127,11 @@ export const PinCard = ({ pin, onEdit, onDelete, index }: PinCardProps) => {
         <div className="p-3">
           {/* Tags */}
           <div className="flex flex-wrap gap-1.5">
-            {pin.mood && (
-              <Badge variant="secondary" className="text-xs rounded-full">
-                {pin.mood}
+            {pin.moods && pin.moods.slice(0, 2).map((mood) => (
+              <Badge key={mood} variant="secondary" className="text-xs rounded-full">
+                {mood}
               </Badge>
-            )}
+            ))}
             {pin.tags.slice(0, 2).map((tag) => (
               <Badge key={tag} variant="outline" className="text-xs rounded-full">
                 #{tag}

@@ -14,7 +14,7 @@ import { Pin, Board, Mood } from '@/types/MoodBoardZ';
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState('home');
-  const [selectedMood, setSelectedMood] = useState<Mood | null>(null);
+  const [selectedMoods, setSelectedMoods] = useState<Mood[]>([]);
   const [selectedBoard, setSelectedBoard] = useState<Board | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   
@@ -32,7 +32,7 @@ const Index = () => {
 
   const { pins, isLoading: pinsLoading, createPin, updatePin, deletePin, isCreating } = usePins({
     boardId: selectedBoard?._id,
-    mood: selectedMood || undefined,
+    moods: selectedMoods.length > 0 ? selectedMoods : undefined,
   });
 
   const { boards, isLoading: boardsLoading, createBoard, updateBoard, deleteBoard, isCreating: isBoardCreating } = useBoards();
@@ -131,8 +131,8 @@ const Index = () => {
         {(activeTab === 'home' || activeTab === 'explore') && !selectedBoard && (
           <div className="mb-6">
             <MoodFilter
-              selectedMood={selectedMood}
-              onMoodChange={setSelectedMood}
+              selectedMoods={selectedMoods}
+              onMoodsChange={setSelectedMoods}
             />
           </div>
         )}

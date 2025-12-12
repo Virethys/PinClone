@@ -5,11 +5,14 @@ const Pin = require('../models/Pin');
 // @access  Public
 const getPins = async (req, res) => {
   try {
-    const { boardId, mood, tag } = req.query;
+    const { boardId, moods, tag } = req.query;
     
     let query = {};
     if (boardId) query.boardId = boardId;
-    if (mood) query.mood = mood;
+    if (moods) {
+      const moodArray = moods.split(',');
+      query.moods = { $in: moodArray };
+    }
     if (tag) query.tags = { $in: [tag] };
 
     const pins = await Pin.find(query)
@@ -47,7 +50,7 @@ const getPin = async (req, res) => {
 // @access  Private
 const createPin = async (req, res) => {
   try {
-    const { title, description, imageUrl, boardId, tags, mood } = req.body;
+    const { title, description, imageUrl, boardId, tags, moods } = req.body;
 
     const pin = await Pin.create({
       title,
@@ -55,7 +58,7 @@ const createPin = async (req, res) => {
       imageUrl,
       boardId,
       tags: tags || [],
-      mood,
+      moods: moods || [],
       userId: req.user._id
     });
 

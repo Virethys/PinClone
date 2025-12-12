@@ -3,7 +3,7 @@ import { api } from '@/services/api';
 import { Pin } from '@/types/MoodBoardZ';
 import { useToast } from '@/hooks/use-toast';
 
-export const usePins = (filters?: { boardId?: string; mood?: string; tag?: string }) => {
+export const usePins = (filters?: { boardId?: string; moods?: string[]; tag?: string }) => {
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
