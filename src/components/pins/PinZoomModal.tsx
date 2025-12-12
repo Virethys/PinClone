@@ -24,7 +24,7 @@ export const PinZoomModal = ({ pin, isOpen, onClose }: PinZoomModalProps) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-5xl w-[95vw] max-h-[90vh] p-0 gap-0 overflow-hidden rounded-3xl">
+      <DialogContent hideCloseButton className="max-w-5xl w-[95vw] max-h-[90vh] p-0 gap-0 overflow-hidden rounded-3xl">
         <div className="flex flex-col md:flex-row h-full max-h-[90vh]">
           {/* Image Section */}
           <div className="md:w-1/2 bg-secondary flex items-center justify-center relative">

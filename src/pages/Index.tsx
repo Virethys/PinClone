@@ -30,6 +30,9 @@ const Index = () => {
   const [boardDialogOpen, setBoardDialogOpen] = useState(false);
   const [editingBoard, setEditingBoard] = useState<Board | null>(null);
 
+  // Fetch all pins for board counting
+  const { pins: allPins } = usePins();
+  
   const { pins, isLoading: pinsLoading, createPin, updatePin, deletePin, isCreating } = usePins({
     boardId: selectedBoard?._id,
     moods: selectedMoods.length > 0 ? selectedMoods : undefined,
@@ -141,6 +144,7 @@ const Index = () => {
         {activeTab === 'boards' ? (
           <BoardGrid
             boards={boards}
+            pins={allPins}
             isLoading={boardsLoading}
             onEditBoard={handleEditBoard}
             onDeleteBoard={deleteBoard}
