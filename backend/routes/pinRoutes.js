@@ -9,13 +9,10 @@ const {
 } = require('../controllers/pinController');
 const { protect } = require('../middleware/auth');
 
-router.route('/')
-  .get(getPins)
-  .post(protect, createPin);
-
-router.route('/:id')
-  .get(getPin)
-  .put(protect, updatePin)
-  .delete(protect, deletePin);
+router.get('/', getPins);
+router.get('/:id', getPin);
+router.post('/', protect, createPin);
+router.put('/:id', protect, updatePin);
+router.delete('/:id', protect, deletePin);
 
 module.exports = router;
