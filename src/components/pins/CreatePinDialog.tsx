@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Upload, X, ImagePlus, Plus } from 'lucide-react';
+import { X, ImagePlus, Plus, Loader2 } from 'lucide-react';
 import { Pin, MOODS, Mood } from '@/types/MoodBoardZ';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { Board } from '@/types/MoodBoardZ';
+import { uploadImage } from '@/services/api';
 
 interface CreatePinDialogProps {
   open: boolean;
@@ -42,6 +43,7 @@ export const CreatePinDialog = ({
   onCreateBoard,
 }: CreatePinDialogProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>(editPin?.imageUrl || '');
   const [title, setTitle] = useState(editPin?.title || '');
   const [description, setDescription] = useState(editPin?.description || '');
@@ -50,6 +52,7 @@ export const CreatePinDialog = ({
   const [tagInput, setTagInput] = useState('');
   const [tags, setTags] = useState<string[]>(editPin?.tags || []);
   const [dragActive, setDragActive] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
@@ -73,6 +76,7 @@ export const CreatePinDialog = ({
 
   const handleFile = (file: File) => {
     if (file.type.startsWith('image/')) {
+      setImageFile(file);
       const reader = new FileReader();
       reader.onload = (e) => {
         setImagePreview(e.target?.result as string);
@@ -101,28 +105,44 @@ export const CreatePinDialog = ({
     setTags(tags.filter((tag) => tag !== tagToRemove));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!imagePreview || !title || !boardId) return;
 
-    onSubmit({
-      title,
-      description,
-      imageUrl: imagePreview,
-      boardId,
-      tags,
-      mood: selectedMood || undefined,
-      userId: '1', // Mock user ID
-    });
+    try {
+      setIsUploading(true);
+      
+      let finalImageUrl = imagePreview;
+      
+      // Upload gambar jika ada file baru (bukan URL existing)
+      if (imageFile) {
+        finalImageUrl = await uploadImage(imageFile);
+      }
 
-    // Reset form
-    setImagePreview('');
-    setTitle('');
-    setDescription('');
-    setBoardId('');
-    setSelectedMood('');
-    setTags([]);
-    onOpenChange(false);
+      onSubmit({
+        title,
+        description,
+        imageUrl: finalImageUrl,
+        boardId,
+        tags,
+        mood: selectedMood || undefined,
+        userId: '1',
+      });
+
+      // Reset form
+      setImageFile(null);
+      setImagePreview('');
+      setTitle('');
+      setDescription('');
+      setBoardId('');
+      setSelectedMood('');
+      setTags([]);
+      onOpenChange(false);
+    } catch (error) {
+      console.error('Failed to upload image:', error);
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   return (
@@ -159,7 +179,10 @@ export const CreatePinDialog = ({
                   size="icon"
                   variant="destructive"
                   className="absolute top-3 right-3 rounded-full"
-                  onClick={() => setImagePreview('')}
+                  onClick={() => {
+                    setImagePreview('');
+                    setImageFile(null);
+                  }}
                 >
                   <X className="h-4 w-4" />
                 </Button>
@@ -317,9 +340,17 @@ export const CreatePinDialog = ({
             <Button
               type="submit"
               className="flex-1 rounded-xl gradient-warm"
-              disabled={!imagePreview || !title || !boardId || isLoading}
+              disabled={!imagePreview || !title || !boardId || isLoading || isUploading}
             >
-              {isLoading ? 'Saving...' : editPin ? 'Update Pin' : 'Create Pin'}
+              {isUploading ? (
+                <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Uploading...</>
+              ) : isLoading ? (
+                'Saving...'
+              ) : editPin ? (
+                'Update Pin'
+              ) : (
+                'Create Pin'
+              )}
             </Button>
           </div>
         </form>
